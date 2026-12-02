@@ -29,13 +29,17 @@ public class ActivityController {
         return service.getAll();
     }
 
+    // TODO 4a: GET /activities/{id} — return one activity from the service.
+    //          No try/catch.
+
     @GetMapping("/{id}")
     public Activity getById(@RequestParam long id) {
         return service.getById(id);
     }
 
-    // TODO 4a: GET /activities/{id} — return one activity from the service.
-    //          No try/catch.
+    // TODO 4b: POST /activities — take a FitnessClass from the request body
+    //          and return the saved activity from the service.
+    // TODO 4c: make it respond 201 Created.
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -48,9 +52,4 @@ public class ActivityController {
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
-
-    // TODO 4b: POST /activities — take a FitnessClass from the request body
-    //          and return the saved activity from the service.
-    // TODO 4c: make it respond 201 Created.
-
 }
